@@ -12,7 +12,8 @@ from typing import Any
 import cv2
 import numpy as np
 import torch
-from PIL import Image
+from PIL import Image,ImageFile
+ImageFile.LOAD_TRUNCATED_IMAGES = True  # load truncated images without error
 
 # OpenCV Multilanguage-friendly functions ------------------------------------------------------------------------------
 _imshow = cv2.imshow  # copy to avoid recursion errors
@@ -35,17 +36,20 @@ def imread(filename: str, flags: int = cv2.IMREAD_COLOR) -> np.ndarray | None:
     try:
         file_bytes = np.fromfile(filename, np.uint8)
     except (FileNotFoundError, OSError):
+        print(f"1. File not found or cannot be read: {filename}")
         return None
     if filename.endswith((".tiff", ".tif")):
         success, frames = cv2.imdecodemulti(file_bytes, cv2.IMREAD_UNCHANGED)
         if success:
             # Handle multi-frame TIFFs and color images
             return frames[0] if len(frames) == 1 and frames[0].ndim == 3 else np.stack(frames, axis=2)
+        print(f"2. File not found or cannot be read: {filename}")
         return None
     else:
         im = cv2.imdecode(file_bytes, flags)
         # Fallback for formats OpenCV imdecode may not support (AVIF, HEIC, HEIF)
-        if im is None and filename.lower().endswith((".avif", ".heic", ".heif")):
+        #  and filename.lower().endswith((".avif", ".heic", ".heif"))
+        if im is None:
             im = _imread_pil(filename, flags)
         return im[..., None] if im is not None and im.ndim == 2 else im  # Always ensure 3 dimensions
 

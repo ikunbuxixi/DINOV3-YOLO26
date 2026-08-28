@@ -11,7 +11,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from ultralytics.data import build_dataloader, build_yolo_dataset
+from ultralytics.data import build_dataloader, build_yolo_dataset, COCODataset
 from ultralytics.engine.trainer import BaseTrainer
 from ultralytics.models import yolo
 from ultralytics.nn.tasks import DetectionModel
@@ -19,7 +19,7 @@ from ultralytics.utils import DEFAULT_CFG, LOGGER, RANK
 from ultralytics.utils.patches import override_configs
 from ultralytics.utils.plotting import plot_images, plot_labels
 from ultralytics.utils.torch_utils import torch_distributed_zero_first, unwrap_model
-
+from ultralytics.utils import colorstr
 
 class DetectionTrainer(BaseTrainer):
     """A class extending the BaseTrainer class for training based on a detection model.
@@ -251,3 +251,27 @@ class DetectionTrainer(BaseTrainer):
         n = len(train_dataset)
         del train_dataset  # free memory
         return super().auto_batch(max_num_obj, dataset_size=n)
+
+class COCOTrainer(DetectionTrainer):
+    """Trainer that uses COCODataset for direct COCO JSON training."""
+
+    def build_dataset(self, img_path, mode="train", batch=None):
+        """Build a COCODataset for the given split using the JSON file from the data config."""
+        json_file = self.data["train_json"] if mode == "train" else self.data["val_json"]
+        return COCODataset(
+            img_path=img_path,
+            json_file=json_file,
+            imgsz=self.args.imgsz,
+            batch_size=batch,
+            augment=mode == "train",
+            hyp=self.args,
+            rect=self.args.rect or mode == "val",
+            cache=self.args.cache or None,
+            single_cls=self.args.single_cls or False,
+            stride=int(self.model.stride.max()) if hasattr(self, "model") and self.model else 32,
+            pad=0.0 if mode == "train" else 0.5,
+            prefix=colorstr(f"{mode}: "),
+            task=self.args.task,
+            classes=self.args.classes,
+            fraction=self.args.fraction if mode == "train" else 1.0,
+        )

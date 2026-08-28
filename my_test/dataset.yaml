@@ -1,0 +1,80 @@
+# ============================================================
+# 59类野生动物检测数据集 YOLO 配置文件
+# 生成规则：names 索引从0开始，与 COCO categories id 严格对应
+#   COCO id = N  -->  YOLO 索引 = N-1
+#   即: names[0]=id1 豹, names[58]=id59 中蹄蝠
+# ============================================================
+
+# 数据集根目录（请按实际转换后的目录结构修改）
+path: F:/animal_dataset
+
+# 训练/验证图片目录（相对 path；labels 默认在对应 images 目录的同名 .txt）
+train: images
+val: images
+
+train_json: F:/animal_dataset/annotations/train.json
+val_json: F:/animal_dataset/annotations/val.json
+
+# 类别数（YOLO 会自动由 names 推断，此处标注便于核对）
+nc: 59
+
+names:
+  0: 豹 Panthera pardus
+  1: 豹猫 Prionailurus bengalensis
+  2: 黑麂 Muntiacus crinifrons
+  3: 毛冠鹿 Elaphodus cephalophus
+  4: 梅花鹿 Cervus nippon
+  5: 台湾鬣羚 Capricornis swinhoei
+  6: 藏酋猴 Macaca thibetana
+  7: 赤腹松鼠 Callosciurus erythraeus
+  8: 赤狐 Vulpes vulpes
+  9: 貉 Nyctereutes procyonoides
+  10: 红面猴 Macaca arctoides
+  11: 花面狸 Paguma larvata
+  12: 华南兔 Lepus sinensis
+  13: 黄喉貂 Martes flavigula
+  14: 猕猴 Macaca mulatta
+  15: 小麂 Muntiacus reevesi
+  16: 野猪 Sus scrofa
+  17: 黄鼬 Mustela sibirica
+  18: 中华鬣羚 Capricornis milneedwardsii
+  19: 珀氏长吻松鼠 Dremomys pernyi
+  20: 食蟹獴 Herpestes urva
+  21: 水鹿 Rusa unicolor
+  22: 獐 Hydropotes inermis
+  23: 中华斑羚 Naemorhedrus griseus
+  24: 猪獾 Arctonyx collaris
+  25: 白鼬 Mustela erminea
+  26: 白掌长臂猿 Hylobates lar
+  27: 花鼠 Tamias sibiricus
+  28: 北树鼩 Tupaia belangeri
+  29: 北松鼠 Sciurus vulgaris
+  30: 北豚尾猴 Macaca leonina
+  31: 灰长耳蝠 Plecotus austriacus
+  32: 大耳猬 Hemiechinus auritus
+  33: 大熊猫 Ailuropoda melanoleuca
+  34: 大嘴乌鸦 Corvus macrorhynchos
+  35: 戴帽叶猴 Trachypithecus pileatus
+  36: 短耳鸮 Asio flammeus
+  37: 鹅喉羚 Gazella subgutturosa
+  38: 蜂猴 Nycticebus bengalensis
+  39: 褐河乌 Cinclus pallasii
+  40: 黑叶猴 Trachypithecus francoisi
+  41: 红背鼯鼠 Petaurista petaurista
+  42: 红颊长吻松鼠 Dremomys rufigenis
+  43: 红腿长吻松鼠 Dremomys pyrrhomerus
+  44: 虎 Panthera tigris
+  45: 灰旱獭 Marmota baibacina
+  46: 灰尾兔 Lepus oiostolus
+  47: 马鹿 Cervus elaphus
+  48: 蒙古野驴 Equus hemionus
+  49: 盘羊 Ovis ammon
+  50: 狍 Capreolus pygargus
+  51: 线松鼠 Menetes berdmorei
+  52: 兔狲 Otocolobus manul
+  53: 驼鹿 Alces alces
+  54: 倭花鼠 Tamiops maritimus
+  55: 岩松鼠 Sciurotamias davidianus
+  56: 岩羊 Pseudois nayaur
+  57: 椰子狸 Paradoxurus hermaphroditus
+  58: 中蹄蝠 Hipposideros larvatus

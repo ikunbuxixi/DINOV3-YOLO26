@@ -10,6 +10,7 @@ from .dataset import (
     YOLOConcatDataset,
     YOLODataset,
     YOLOMultiModalDataset,
+    COCODataset,
 )
 
 __all__ = (
@@ -25,4 +26,5 @@ __all__ = (
     "build_grounding",
     "build_yolo_dataset",
     "load_inference_source",
+    "COCODataset",
 )
